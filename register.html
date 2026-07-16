@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — ZanExplore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Zan<span>Explore</span></a>
+  <nav class="headerNav" id="headerNav"></nav>
+</header>
+
+<main>
+  <div class="authBox">
+    <h2>Create your account</h2>
+    <form id="registerForm">
+      <input type="text" id="regFullName" placeholder="Full name" required>
+      <input type="email" id="regEmail" placeholder="Email" required>
+      <input type="password" id="regPassword" placeholder="Password" required>
+      <select id="regRole" required>
+        <option value="">I am a...</option>
+        <option value="TOURIST">Tourist - I want to book experiences</option>
+        <option value="PROVIDER">Provider - I want to list my services</option>
+      </select>
+      <button type="submit" class="primary">Register</button>
+    </form>
+    <p class="switchLink">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

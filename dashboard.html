@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — ZanExplore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Zan<span>Explore</span></a>
+  <nav class="headerNav" id="headerNav"></nav>
+</header>
+
+<main>
+
+  <div id="touristSummary" style="display:none">
+    <h2>Quick Links</h2>
+    <div class="cardGrid">
+      <div class="card"><h4>Browse Services</h4><p>Explore tours from every provider.</p><a href="services.html"><button class="primary">Go to Services</button></a></div>
+      <div class="card"><h4>My Bookings</h4><p>View and manage your bookings.</p><a href="booking.html"><button class="primary">Go to Bookings</button></a></div>
+      <div class="card"><h4>Payments</h4><p>Pay for pending bookings.</p><a href="payment.html"><button class="primary">Go to Payments</button></a></div>
+      <div class="card"><h4>My Reviews</h4><p>Rate the experiences you've had.</p><a href="review.html"><button class="primary">Go to Reviews</button></a></div>
+    </div>
+  </div>
+
+  <div id="providerSummary" style="display:none">
+    <h2>Quick Links</h2>
+    <div class="cardGrid">
+      <div class="card"><h4>My Services</h4><p>List and manage your services.</p><a href="services.html"><button class="primary">Go to Services</button></a></div>
+      <div class="card"><h4>Bookings</h4><p>See who has booked your services.</p><a href="booking.html"><button class="primary">Go to Bookings</button></a></div>
+    </div>
+  </div>
+
+  <div id="adminSummary" style="display:none">
+    <h2>Platform Overview</h2>
+
+    <h3>Users</h3>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+    <tbody id="adminUsersBody"></tbody></table>
+
+    <h3>Services</h3>
+    <table><thead><tr><th>ID</th><th>Provider</th><th>Category</th><th>Price</th><th></th></tr></thead>
+    <tbody id="adminServicesBody"></tbody></table>
+
+    <h3>Bookings</h3>
+    <table><thead><tr><th>ID</th><th>Tourist</th><th>Service</th><th>Date</th><th></th></tr></thead>
+    <tbody id="adminBookingsBody"></tbody></table>
+
+    <h3>Payments</h3>
+    <table><thead><tr><th>ID</th><th>Booking</th><th>Amount</th><th></th></tr></thead>
+    <tbody id="adminPaymentsBody"></tbody></table>
+
+    <h3>Reviews</h3>
+    <table><thead><tr><th>ID</th><th>Service</th><th>Rating</th><th>Comment</th><th></th></tr></thead>
+    <tbody id="adminReviewsBody"></tbody></table>
+  </div>
+
+</main>
+
+<div id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

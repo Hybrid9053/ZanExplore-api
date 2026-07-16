@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — ZanExplore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Zan<span>Explore</span></a>
+  <nav class="headerNav" id="headerNav"></nav>
+</header>
+
+<main>
+
+  <div id="providerAddSection" style="display:none">
+    <h2>List a New Service</h2>
+    <form id="serviceForm" class="inlineForm">
+      <input type="text" id="serviceCategory" placeholder="Category, e.g. Snorkeling Tour" required>
+      <input type="number" id="servicePrice" placeholder="Price (TZS)" min="1" step="0.01" required>
+      <button type="submit" class="primary">Add service</button>
+    </form>
+
+    <h2>My Services</h2>
+    <div id="myServicesGrid" class="cardGrid"></div>
+  </div>
+
+  <h2>Browse Services</h2>
+  <div id="allServicesGrid" class="cardGrid"></div>
+
+</main>
+
+<div id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/services.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f8fc;
+    color: #333;
+}
+
+
+header {
+    background: #1976d2;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.headerNav a,
+.headerNav button {
+    background: white;
+    color: #1976d2;
+    border: none;
+    padding: 8px 15px;
+    margin-left: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.headerNav a:hover,
+.headerNav button:hover {
+    background: #e3f2fd;
+}
+
+
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+
+.hero {
+    text-align: center;
+    background: white;
+    padding: 70px 20px;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 8px;
+    border-top: 5px solid #1976d2;
+}
+
+.hero h1 {
+    color: #1976d2;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+
+h2 {
+    color: #1976d2;
+    border-bottom: 2px solid #1976d2;
+    padding-bottom: 8px;
+    margin-top: 30px;
+}
+
+h3,
+h4 {
+    color: #1976d2;
+}
+
+
+
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 350px;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #bcd8f2;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+
+button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.primary {
+    background: #1976d2;
+    color: white;
+}
+
+.primary:hover {
+    background: #1565c0;
+}
+
+.danger {
+    background: #d32f2f;
+    color: white;
+}
+
+.danger:hover {
+    background: #b71c1c;
+}
+
+
+
+.card {
+    background: white;
+    border: 1px solid #d5e7f7;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.card h4 {
+    margin-top: 0;
+}
+
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 25px;
+}
+
+th {
+    background: #1976d2;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background: #f8fbff;
+}
+
+
+
+.authBox {
+    background: white;
+    max-width: 380px;
+    margin: 50px auto;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #d5e7f7;
+}
+
+.authBox h2 {
+    text-align: center;
+    border: none;
+}
+
+
+
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1976d2;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 5px;
+    display: none;
+}
+
+#toast.error {
+    background: #d32f2f;
+}
+
+#toast.show {
+    display: block;
+}
+
+
+
+a {
+    color: #1976d2;
+}
+
+a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reviews - ZanExplore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">ZanExplore</a>
+  <span class="headerNav" id="headerNav"></span>
+</header>
+<main>
+  <h2>Leave a Review</h2>
+  <form id="reviewForm">
+    <select id="reviewServiceId" required></select>
+    <select id="reviewRating" required>
+      <option value="">Rating</option>
+      <option value="5">5</option>
+      <option value="4">4</option>
+      <option value="3">3</option>
+      <option value="2">2</option>
+      <option value="1">1</option>
+    </select>
+    <input type="text" id="reviewComment" placeholder="Comment">
+    <button type="submit" class="primary">Submit review</button>
+  </form>
+  <h2>My Reviews</h2>
+  <div id="myReviewsGrid"></div>
+</main>
+<div id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/review.js"></script>
+</body>
+</html>

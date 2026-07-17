@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payments - ZanExplore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">ZanExplore</a>
+  <span class="headerNav" id="headerNav"></span>
+</header>
+<main>
+  <h2>Awaiting Payment</h2>
+  <div id="unpaidGrid"></div>
+  <h2>Payment History</h2>
+  <table><thead><tr><th>ID</th><th>Service</th><th>Amount</th><th>Date</th></tr></thead><tbody id="paymentsBody"></tbody></table>
+</main>
+<div id="toast"></div>
+<script src="js/api.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

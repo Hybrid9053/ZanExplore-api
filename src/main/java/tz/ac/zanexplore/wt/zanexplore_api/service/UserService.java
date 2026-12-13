@@ -9,6 +9,8 @@ import tz.ac.zanexplore.wt.zanexplore_api.exception.EmailAlreadyUsedException;
 import tz.ac.zanexplore.wt.zanexplore_api.exception.InvalidCredentialsException;
 import tz.ac.zanexplore.wt.zanexplore_api.exception.UserNotFoundException;
 import tz.ac.zanexplore.wt.zanexplore_api.repository.UserRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +21,7 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository repository;
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public UserService(UserRepository repository) {
         this.repository = repository;
@@ -42,7 +45,7 @@ public class UserService {
         User u = new User();
         u.setFullName(dto.fullName());
         u.setEmail(dto.email());
-        u.setPassword(dto.password());
+        u.setPassword(passwordEncoder.encode(dto.password()));
         u.setRole(dto.role());
         return UserResponseDto.from(repository.save(u));
     }
@@ -65,13 +68,28 @@ public class UserService {
         repository.deleteById(id);
     }
 
-    @Transactional(readOnly = true)
     public UserResponseDto login(LoginDto dto) {
         User u = repository.findByEmail(dto.email())
                 .orElseThrow(InvalidCredentialsException::new);
-        if (!u.getPassword().equals(dto.password())) {
-            throw new InvalidCredentialsException();
+        String stored = u.getPassword();
+        if (isBcryptHash(stored)) {
+            if (!passwordEncoder.matches(dto.password(), stored)) {
+                throw new InvalidCredentialsException();
+            }
+        } else {
+            // Account created before passwords were hashed: check the old
+            // plain-text value once, then replace it with a BCrypt hash.
+            if (stored == null || !java.security.MessageDigest.isEqual(
+                    stored.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                    dto.password().getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
+                throw new InvalidCredentialsException();
+            }
+            u.setPassword(passwordEncoder.encode(dto.password()));
         }
         return UserResponseDto.from(u);
+    }
+
+    private static boolean isBcryptHash(String value) {
+        return value != null && value.matches("^\\$2[aby]\\$\\d{2}\\$.{53}$");
     }
 }

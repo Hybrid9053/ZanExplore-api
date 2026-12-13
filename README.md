@@ -62,12 +62,13 @@ docker-compose.yml PostgreSQL + pgAdmin for local development
 Requirements: Java 21, Docker.
 
 ```bash
-# 1. Start PostgreSQL (port 5433) and pgAdmin (port 5050)
+# 1. Create your local settings and choose your own passwords
+cp .env.example .env
+
+# 2. Start PostgreSQL (port 5433) and pgAdmin (port 5050)
 docker compose up -d
 
-# 2. Check the database settings in src/main/resources/application.properties
-
-# 3. Start the API
+# 3. Start the API (reads the same .env file)
 ./mvnw spring-boot:run
 ```
 
@@ -75,8 +76,9 @@ The API runs on http://localhost:8080. Open `frontend/index.html` in a browser (
 
 ## Roadmap
 
-- [ ] Hash passwords (BCrypt) and add Spring Security with JWT authentication
-- [ ] Move database credentials to environment variables
+- [x] Hash passwords with BCrypt (older plain-text accounts are upgraded on their next login)
+- [x] Move database credentials to environment variables
+- [ ] Add Spring Security with JWT authentication
 - [ ] Mobile money payment integration (M-Pesa / Selcom)
 - [ ] Unit and integration tests
 - [ ] Deploy the API and connect the hosted front end

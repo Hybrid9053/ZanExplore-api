@@ -16,7 +16,7 @@ public record UserCreateDto(
         String email,
 
         @NotBlank(message = "password is required")
-        @Size(min = 6, message = "password must be at least 6 characters")
+        @Size(min = 6, max = 72, message = "password must be 6 to 72 characters")
         String password,
 
         @NotBlank
